@@ -2,6 +2,15 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+create a .env.local with this keys
+```
+NEXT_AUTH_SECRET=
+FED_URL=
+FED_CLIENT_ID=
+FED_CLIENT_SECRET=
+```
+
+
 First, run the development server:
 
 ```bash

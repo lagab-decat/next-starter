@@ -1,7 +1,13 @@
 import createMiddleware from 'next-intl/middleware';
 import {routing} from './i18n/routing';
 
-export default createMiddleware(routing);
+const intlMiddleware = createMiddleware(routing);
+
+export default function middleware(request: any) {
+    const response = intlMiddleware(request);
+    response.headers.set('x-current-path', request.nextUrl.pathname);
+    return response;
+}
 
 export const config = {
     // Match all pathnames except for
